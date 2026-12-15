@@ -8,6 +8,9 @@ import (
 func meetingAppBinaries() map[string]bool {
 	return map[string]bool{
 		"chrome": true, "chromium": true, "firefox": true, "msedge": true, "brave": true,
+		// Zen (Firefox derivative) reports its own binary and application.name
+		// to PipeWire, not "firefox".
+		"zen":   true,
 		"teams": true, "ms-teams": true, "msteams": true,
 	}
 }
@@ -17,7 +20,11 @@ func isMeetingApp(binary, appName string) bool {
 	if meetingAppBinaries()[b] {
 		return true
 	}
-	lower := strings.ToLower(appName)
+	lower := strings.ToLower(strings.TrimSpace(appName))
+	// "zen" is matched exactly: as a substring it would catch apps such as Zenity.
+	if lower == "zen" || lower == "zen browser" {
+		return true
+	}
 	return strings.Contains(lower, "firefox") ||
 		strings.Contains(lower, "chrome") ||
 		strings.Contains(lower, "chromium") ||

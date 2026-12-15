@@ -76,6 +76,8 @@ Config: `~/.config/anoted/config.yaml`.
 - **window** — matches Meet / Teams titles via `xdotool` or `wmctrl`. Needs those tools, and a compositor that still exposes titles.
 - **both** — either signal can start a meeting.
 
+Recognised browsers: Firefox, Zen, Chrome, Chromium, Edge and Brave, plus the Teams desktop app. To see how yours shows up while it uses the mic, run `pactl list source-outputs` and look at `application.process.binary` and `media.name`.
+
 anoted will not scrape Wayland in ways the compositor forbids. If titles are missing, use mic mode or press `r`.
 
 ## Hands-free (optional)
